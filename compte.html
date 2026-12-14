@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mon compte — RiseStep</title>
+    <meta name="description" content="Espace joueur RiseStep : créer ton compte, récupérer tes données, supprimer ton compte." />
+    <link rel="icon" href="images/icone_512.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poiret+One&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="entete">
+      <div class="conteneur">
+        <a class="marque" href="index.html"><img src="images/icone_512.png" alt="" />RiseStep</a>
+        <nav class="menu" aria-label="Menu">
+          <a href="index.html">Le jeu</a>
+          <a href="compte.html" aria-current="page">Mon compte</a>
+          <a href="confidentialite.html">Confidentialité</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="conteneur">
+      <section class="bloc">
+        <h2>Mon compte</h2>
+        <p class="intro">
+          Ton compte RiseStep est le même sur le site et dans le jeu. Ici, tu peux le créer, récupérer toutes tes données ou le
+          supprimer.
+        </p>
+        <p id="message" class="message cache" role="status"></p>
+
+        <!-- Pas connecté : se connecter ou créer un compte. -->
+        <form id="connexion" class="panneau cache" aria-label="Connexion">
+          <h3>Se connecter ou créer un compte</h3>
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="email" required />
+          <label for="mot-de-passe">Mot de passe (6 caractères au moins)</label>
+          <input id="mot-de-passe" type="password" autocomplete="current-password" minlength="6" required />
+          <div class="actions">
+            <button class="bouton" type="submit" data-action="connexion">Se connecter</button>
+            <button class="bouton bouton--secondaire" type="submit" data-action="creation">Créer un compte</button>
+          </div>
+          <p class="intro" style="margin: 16px 0 0">
+            Mot de passe oublié ? Utilise « Mot de passe oublié » dans le jeu, ou écris-nous : <span data-contact>adresse à venir</span>.
+          </p>
+        </form>
+
+        <!-- Connecté : données et suppression. -->
+        <div id="espace" class="cache">
+          <div class="panneau">
+            <h3>Bonjour !</h3>
+            <p>Connecté avec <strong id="email-connecte"></strong>.</p>
+            <button id="deconnexion" class="bouton bouton--secondaire" type="button">Se déconnecter</button>
+          </div>
+
+          <div class="panneau" id="donnees">
+            <h3>Récupérer mes données</h3>
+            <p>
+              Télécharge, dans un seul fichier, toutes les données de ton compte : ton e-mail, ton personnage, ta partie, tes
+              biens, tes achats, tes trophées et tes succès.
+            </p>
+            <button id="exporter" class="bouton" type="button">Télécharger mes données</button>
+          </div>
+
+          <form class="panneau panneau--danger" id="supprimer" aria-label="Supprimer mon compte">
+            <h3>Supprimer mon compte</h3>
+            <p>
+              Ton compte et toutes tes données sont effacés tout de suite et pour toujours. Cela ne s'annule pas. Tu perds ta
+              partie, tes étoiles, tes clés, tes trophées, tes succès et ton abonnement en cours (sans remboursement des achats
+              déjà faits).
+            </p>
+            <label for="mot-de-passe-suppression">Retape ton mot de passe pour confirmer</label>
+            <input id="mot-de-passe-suppression" type="password" autocomplete="current-password" required />
+            <div class="actions">
+              <button class="bouton bouton--danger" type="submit">Supprimer définitivement mon compte</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Suppression sans pouvoir se connecter. -->
+        <div class="panneau" id="aide-suppression" style="margin-top: 20px">
+          <h3>Tu ne peux plus te connecter ?</h3>
+          <p>
+            Pour supprimer ton compte et tes données sans te connecter, écris-nous depuis l'adresse e-mail du compte :
+            <span data-contact>adresse à venir</span>. La suppression est faite sous 30 jours au plus, et nous te le confirmons.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <div class="conteneur">
+        <p><strong>RiseStep</strong> — l'équipe RiseStep</p>
+        <p><a href="index.html">Le jeu</a> · <a href="confidentialite.html">Confidentialité</a> · Contact : <span data-contact>adresse à venir</span></p>
+      </div>
+    </footer>
+    <script src="config.js"></script>
+    <script src="commun.js"></script>
+    <script type="module" src="compte.js"></script>
+  </body>
+</html>

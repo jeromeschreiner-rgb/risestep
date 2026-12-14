@@ -1,0 +1,102 @@
+/* Site de RiseStep : le style Art Déco du jeu (docs/charte-graphique) — papier crème, encre bleu
+   nuit, filets dorés, une seule couleur vive (corail) pour les actions. */
+:root {
+  --fond: #f3ead8;
+  --surface: #fbf6ea;
+  --encre: #1e2a44;
+  --encre-douce: #5b5446;
+  --or: #e0a526;
+  --or-trait: #c9962b;
+  --or-fonce: #7a5f24;
+  --corail: #b4472f;
+  --rouge: #a3321c;
+  --vert: #1f6b46;
+  --bord: #d9cdb4;
+  --nuit: #1e2a44;
+  --creme-sur-nuit: #f3ead8;
+  --police-deco: "Poiret One", Georgia, serif;
+  --police-titre: "Marcellus", Georgia, serif;
+  --police-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 16px/1.6 var(--police-texte);
+}
+img { max-width: 100%; display: block; }
+a { color: var(--corail); }
+.conteneur { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+/* En-tête */
+.entete { background: var(--nuit); color: var(--creme-sur-nuit); border-bottom: 3px double var(--or); }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; flex-wrap: wrap; }
+.marque { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-family: var(--police-deco); font-size: 1.6rem; letter-spacing: 0.06em; }
+.marque img { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--or); }
+.menu { display: flex; gap: 16px; flex-wrap: wrap; }
+.menu a { color: var(--creme-sur-nuit); text-decoration: none; font-size: 0.95rem; border-bottom: 1px solid transparent; }
+.menu a:hover, .menu a[aria-current="page"] { border-bottom-color: var(--or); }
+
+/* Accroche */
+.accroche { background: var(--nuit) url("images/bureau_1.webp") center / cover; color: var(--creme-sur-nuit); position: relative; }
+.accroche::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 28, 48, 0.95) 0%, rgba(20, 28, 48, 0.75) 60%, rgba(20, 28, 48, 0.4) 100%); }
+.accroche .conteneur { position: relative; padding-block: 72px; max-width: 1080px; }
+.accroche h1 { font-family: var(--police-titre); font-weight: 400; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.15; margin: 0 0 16px; max-width: 16ch; }
+.accroche h1 em { color: var(--or); font-style: normal; }
+.accroche p { max-width: 52ch; font-size: 1.1rem; color: #e6dcc6; }
+.surtitre { font-family: var(--police-deco); letter-spacing: 0.25em; text-transform: uppercase; color: var(--or); font-size: 0.9rem; margin: 0 0 8px; }
+
+/* Boutons */
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.bouton { display: inline-block; padding: 12px 22px; border: 0; border-radius: 4px; background: var(--corail); color: #fff; font: 600 1rem var(--police-texte); text-decoration: none; cursor: pointer; letter-spacing: 0.02em; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); padding-inline: 28px; }
+.bouton:hover { background: var(--rouge); }
+.bouton:disabled { opacity: 0.5; cursor: default; }
+.bouton--clair { background: transparent; color: var(--creme-sur-nuit); outline: 1px solid var(--or); clip-path: none; }
+.bouton--secondaire { background: var(--surface); color: var(--encre); outline: 1px solid var(--encre); clip-path: none; }
+.bouton--danger { background: var(--rouge); clip-path: none; }
+.pastille { display: inline-block; padding: 4px 12px; border: 1px solid var(--or); border-radius: 999px; color: var(--or); font-size: 0.85rem; }
+
+/* Sections */
+section.bloc { padding-block: 56px; }
+section.bloc + section.bloc { border-top: 1px solid var(--bord); }
+h2 { font-family: var(--police-titre); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 8px; }
+h2::after { content: ""; display: block; width: 72px; height: 2px; margin-top: 10px; background: linear-gradient(90deg, var(--or), transparent); }
+h3 { font-family: var(--police-titre); font-weight: 400; font-size: 1.25rem; margin: 0 0 6px; }
+.intro { color: var(--encre-douce); max-width: 64ch; margin: 0 0 28px; }
+.deux-colonnes { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 800px) { .deux-colonnes { grid-template-columns: 1fr 1fr; } }
+
+/* Cartes */
+.grille { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.carte { background: var(--surface); border: 2px solid var(--bord); border-radius: 16px; padding: 20px; }
+.carte .chiffre { font-family: var(--police-titre); font-size: 2rem; color: var(--or-fonce); line-height: 1; margin-bottom: 6px; }
+.carte p { margin: 0; color: var(--encre-douce); }
+.etapes { counter-reset: etape; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.etapes li { counter-increment: etape; background: var(--surface); border: 1px solid var(--bord); border-radius: 12px; padding: 12px 14px 12px 50px; position: relative; }
+.etapes li::before { content: counter(etape); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--nuit); color: var(--or); font-family: var(--police-titre); }
+
+/* Médaillon (portrait dans une arche) */
+.medaillon { max-width: 360px; margin-inline: auto; border-radius: 180px 180px 16px 16px; overflow: hidden; border: 3px solid var(--or); box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--or-trait); }
+.galerie { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.galerie img { border-radius: 12px; border: 1px solid var(--bord); aspect-ratio: 1; object-fit: cover; background: var(--surface); }
+.citation { font-family: var(--police-titre); font-size: 1.2rem; border-left: 3px solid var(--or); padding-left: 16px; margin: 20px 0; }
+
+/* Formulaires (espace joueur) */
+.panneau { background: var(--surface); border: 2px solid var(--bord); border-radius: 16px; padding: 24px; max-width: 520px; }
+.panneau + .panneau { margin-top: 20px; }
+.panneau--danger { border-color: var(--rouge); }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+input[type="email"], input[type="password"] { width: 100%; padding: 10px 12px; border: 1px solid var(--bord); border-radius: 8px; font: inherit; background: #fff; }
+.message { padding: 10px 12px; border-radius: 8px; background: #e4efe2; color: var(--vert); margin: 12px 0; }
+.message--erreur { background: #f6e1db; color: var(--rouge); }
+.cache { display: none !important; }
+.texte-legal h2 { margin-top: 32px; }
+.texte-legal { max-width: 72ch; }
+
+/* Pied de page */
+.pied { background: var(--nuit); color: #d9cba8; padding-block: 28px; font-size: 0.9rem; border-top: 3px double var(--or); }
+.pied .conteneur { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+.pied a { color: var(--creme-sur-nuit); }
+.avertissement { font-size: 0.85rem; color: #b9ad90; max-width: 70ch; }
